@@ -1,0 +1,20 @@
+.cardContainer {
+  display: flex;
+  width: 350px;
+  transition: 0.1s ease-in-out;
+  margin-top: 10px;
+}
+.cardContainer:hover {
+  background-color: var(--color-neon-appbar);
+  box-shadow: var(--normal-neon-boxshadow);
+  
+  cursor: pointer;
+  color: #050801;
+  transition: 0.1s ease-in-out;
+}
+
+.guildName {
+  font-weight: bold;
+  font-size: 15px;
+  margin-top: 8px;
+}

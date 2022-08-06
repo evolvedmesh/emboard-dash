@@ -1,0 +1,269 @@
+import fetch from 'cross-fetch';
+import uniqid from 'uniqid';
+import { NextFunction, Request, Response } from 'express';
+import { load as loadEnv } from 'ts-dotenv';
+import { isDev } from './utils_client';
+import { ERR_CODE_PREFIX } from './constants';
+import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+
+export const tsenv = loadEnv({
+  CLIENT_ID: String,
+  CLIENT_ID_DEV: String,
+  CLIENT_SECRET: String,
+  CLIENT_SECRET_DEV: String,
+  DB: String,
+  DB_DEV: String,
+  SESSION_SECRET: String,
+  AT_SECRET: String,
+  AT_ENC_KEY: String,
+  AT_ENV_IV: String,
+  EMBOARD_API: String,
+  EMBOARD_API_DEV: String,
+  EMBOARD_API_KEY: String,
+  ERR_LOG_CHANNEL: String,
+  ERR_LOG_CHANNEL_DEV: String
+});
+
+/**
+ * Utils
+ */
+/** */
+
+export function getCorrectDomain() {
+  return isDev() ? 'http://localhost:3001' : 'https://emboard.evolvedmesh.com';
+}
+
+export function getClientIdEnv() {
+  return isDev() ? tsenv.CLIENT_ID_DEV : tsenv.CLIENT_ID;
+}
+
+export function getClientSecretEnv() {
+  return isDev() ? tsenv.CLIENT_SECRET_DEV : tsenv.CLIENT_SECRET;
+}
+
+export function getDbUrlEnv() {
+  return isDev() ? tsenv.DB_DEV : tsenv.DB;
+}
+
+export function getDbName() {
+  return isDev() ? 'emboard_d_test' : 'Emboard_main';
+}
+
+export function getEmboardApi() {
+  return isDev() ? tsenv.EMBOARD_API_DEV : tsenv.EMBOARD_API;
+}
+
+export function emboardApiReqStr(endpoint: string) {
+  if (!endpoint.startsWith('/')) throw Error('\'/\' is not prepended');
+  return `${getEmboardApi()}${endpoint}`;
+}
+
+export function getErrorLogChannel() {
+  return isDev() ? tsenv.ERR_LOG_CHANNEL_DEV : tsenv.ERR_LOG_CHANNEL;
+}
+
+/**
+ * Functionality
+ */
+export function okResponse(res: Response, payload?: object) {
+  return res.status(200).json(payload ? payload : null);
+}
+export function serverErrorResponse(res: Response, payload?: object) {
+  return res.status(500).json(payload ? payload : null);
+}
+export function unAuthorizedResponse(res: Response, payload?: object) {
+  return res.status(401).json(payload ? payload : null);
+}
+export function badRequestResponse(res: Response, payload?: object) {
+  return res.status(400).json(payload ? payload : null);
+}
+export function forbiddenResponse(res: Response, payload?: object) {
+  return res.status(403).json(payload ? payload : null);
+}
+
+/**
+ * Send an error log to log channel on discord
+ */
+export async function sendErrorLog(
+  _title: string, _trace: string, _errorId: string) {
+  
+}
+
+export function isAuthed(req: Request, res: Response, next: NextFunction) {
+  if (req.user) {
+    next();
+    return;
+  }
+  return res.status(401).json({ message: 'not authorized' });
+}
+
+export async function discordLogout(req: Request, res: Response) {
+  req.logOut(() => { });
+  req.session.destroy(async function (err) {
+    if (err) {
+      return await reportErrorHandler(err, res);
+    }
+    return;
+  });
+}
+
+export async function reportErrorHandler(e: any, res: Response) {
+  if (isDev()) {
+    console.log(e);
+  }
+  const eid = uniqid(ERR_CODE_PREFIX);
+  if (e instanceof String) {
+    await sendErrorLog('', (e as string), eid);
+  } else {
+    await sendErrorLog(e.name, e.stack, eid);
+  }
+  return res.status(500).json({ message: `${eid}` });
+}
+
+export async function rgetHttpNext<T = any>
+  (url: string, headers?: object): Promise<RGetResponse<T>> {
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
+  const res =
+    await fetch(url, {
+      method: 'GET',
+      headers: initHeader
+    });
+
+  let payload;
+  let fatal = null;
+  if (res.status == 200) {
+    payload = (await res.json()) as T;
+  } else {
+    payload = null;
+    fatal = await res.json() as EmboardServerError;
+  }
+
+  return {
+    status: res.status,
+    payload: payload,
+    fatal: fatal
+  };
+}
+
+export async function rpostHttpNext<T = any>
+  (url: string, headers?: object, body?: object): Promise<RGetResponse<T>> {
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
+  const res =
+    await fetch(url, {
+      method: 'POST',
+      headers: initHeader,
+      body: body ? JSON.stringify(body) : undefined
+    });
+
+  let payload;
+  let fatal = null;
+  if (res.status == 200) {
+    payload = (await res.json()) as T;
+  } else {
+    payload = null;
+    fatal = await res.json() as EmboardServerError;
+  }
+
+  return {
+    status: res.status,
+    payload: payload,
+    fatal: fatal
+  };
+}
+
+export async function jwtSign
+  (payload: object, key: string, options: jwt.SignOptions): Promise<string> {
+  return new Promise(function (resolve, reject) {
+
+    jwt.sign(payload, key, options, function (err, encodedToken) {
+      if (err) {
+        return reject(err);
+      } else {
+        if (encodedToken) {
+          resolve(encodedToken);
+        } else {
+          reject('undefined');
+        }
+      }
+    });
+  });
+}
+
+export async function jwtVerify
+  (toVerify: string, key: string): Promise<AccessTokenJWT | null> {
+  return new Promise(function (resolve, _reject) {
+    jwt.verify(toVerify, key, function (err, decodedToken) {
+      if (err) {
+        resolve(null);
+      } else {
+        resolve(decodedToken as AccessTokenJWT);
+      }
+    });
+  });
+}
+
+export async function encryptPayload
+  (payload: string): Promise<string> {
+  return new Promise(function (resolve, reject) {
+    try {
+      const key = tsenv.AT_ENC_KEY.slice(0, 32);
+      const iv = tsenv.AT_ENV_IV.slice(0, 16);
+      const encrypter = crypto.createCipheriv('aes-256-cbc', key, iv);
+      let encryptedMsg =
+        encrypter.update(payload, 'utf8', 'hex');
+      encryptedMsg += encrypter.final('hex');
+      resolve(encryptedMsg);
+    } catch (e) {
+      reject(e);
+    }
+
+  });
+}
+
+export async function decryptPayload
+  (encryptedPayload: string): Promise<string> {
+  return new Promise(function (resolve, reject) {
+    try {
+      const key = tsenv.AT_ENC_KEY.slice(0, 32);
+      const iv = tsenv.AT_ENV_IV.slice(0, 16);
+      const decrypter = crypto.createDecipheriv('aes-256-cbc', key, iv);
+      let decryptedMsg = decrypter.update(encryptedPayload, 'hex', 'utf8');
+      decryptedMsg += decrypter.final('utf8');
+      resolve(decryptedMsg);
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+/**
+ * Sends a log discord embed
+ * 
+ * *Contacts the emboard bot API*
+ */
+export async function sendChangeLogEmbed(guildId: string, channelId: string, content: string) {
+  return await rpostHttpNext(
+    emboardApiReqStr('/emboard/send_embed'),
+    { Authorization: tsenv.EMBOARD_API_KEY },
+    {
+      guildId: guildId,
+      channelId: channelId,
+      payload: {
+        description: content
+      }
+    }
+  );
+}
+
+/**
+ * Iterates through all Member's `PartialGuild`s to check if member is part of said guild
+ * 
+ * TODO: Find a more secure and realtime solution
+ */
+export function authedGuildCheck(guildIds: string[], incomingGuildId: string): boolean {
+  for (const guildId of guildIds) {
+    if (guildId == incomingGuildId) return true;
+  }
+  return false;
+}

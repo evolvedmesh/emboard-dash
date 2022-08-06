@@ -1,0 +1,6 @@
+# buildables
+node_modules
+build
+.next
+# confidential
+.env

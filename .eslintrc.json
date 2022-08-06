@@ -1,0 +1,7 @@
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    "max-len": [2, 120, 2],
+    "semi": "error"
+  }
+}

@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oxygen&display=swap');
+
+:root {
+  --color-neon-1: #b40096;
+  --color-neon-2: #9015c9;
+  --color-neon-appbar: #640f8b;
+  --normal-neon-boxshadow: 0px 0px 5px var(--color-neon-2), 0px 0px 10px var(--color-neon-2), 0px 0px 25px var(--color-neon-2), 0px 0px 75px var(--color-neon-2);
+  --home-title-font: 'Bebas Neue'
+}
+
+html {
+  background-color: rgb(12, 12, 12);
+  background-size: cover;
+  position: fixed;
+  min-width: cover;
+  min-height: cover;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: -5;
+}
+
+body {
+  background-color: rgb(12, 12, 12);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--color-neon-2);
+}
+
+.neonButton {
+  width: 170px;
+  font-family: var(--home-title-font);
+  font-weight: bolder;
+  font-size: 20px;
+  letter-spacing: 2px;
+  border: 2px solid var(--color-neon-2);
+  padding-inline: 17px;
+  margin-top: 100px;
+
+  -ms-transform: skewX(-17deg);
+  -webkit-transform: skewX(-17deg);
+  transform: skewX(-17deg);
+
+  background-color: var(--color-neon-2);
+  color: #050801;
+  /* box-shadow: 0px 0px 5px var(--color-neon-2), 0px 0px 10px var(--color-neon-2), 0px 0px 25px var(--color-neon-2), 0px 0px 100px var(--color-neon-2); */
+  box-shadow: var(--normal-neon-boxshadow);
+
+  transition: 0.1s ease-in-out;
+}
+
+.neonButton:hover{
+  transform: scale(1.3, 1.3);
+  background-color: var(--color-neon-2);
+  transition: 0.1s ease-in-out;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 10px;
+
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #464646;
+}
+
+.MuiSvgIcon-fontSizeMedium {
+  color: white;
+}

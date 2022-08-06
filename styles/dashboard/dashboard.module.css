@@ -1,0 +1,72 @@
+.appbar {
+  z-index: 10;
+  background-color: var(--color-neon-2);
+  box-shadow: 0px 0px 1px var(--color-neon-appbar), 0px 0px 5px var(--color-neon-appbar), 0px 0px 10px var(--color-neon-appbar), 0px 0px 50px var(--color-neon-appbar)
+}
+
+.appbarTitle {
+  margin-right: 10px;
+  color: black;
+  font-size: x-large;
+  font-family: var(--home-title-font);
+  font-weight: bold;
+  font-style: italic;
+  letter-spacing: 1.5px;
+}
+.appbarTitle:hover {
+  cursor: pointer;
+}
+.appbarTitleSlash {
+  color: black;
+  font-size: x-large;
+  font-family: var(--home-title-font);
+  font-style: italic;
+  margin-left: 5px;
+}
+.appbarSubtitle {
+  margin-left: 15px;
+  color: black;
+  font-family: var(--home-title-font);
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.userAvatar {
+  transition: 0.2s ease-in-out;
+}
+.userAvatar:hover {
+  transition: 0.2s ease-in-out;
+  transform: scale(1.12);
+}
+
+.avatarContainer {
+  position: absolute;
+  right: 10px;
+  margin: 0 auto;
+}
+
+.guildList {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+.guildListLoadingIcon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+}
+
+@media screen and (max-width: 800px) {
+  .appbarTitle {
+    margin-left: -13px;
+    margin-right: 0px;
+    font-size: medium;
+  }
+  .appbarSubtitle {
+    margin-left: 5px;
+    font-size: medium;
+  }
+}

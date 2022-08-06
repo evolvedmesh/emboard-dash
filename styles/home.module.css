@@ -1,0 +1,36 @@
+.mainTitleContainer {
+  position: absolute;
+  top: 28%;
+  transform: translateY(-50%);
+  margin-left: 15%;
+}
+
+.mainTitle {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--home-title-font);
+  color: rgb(251, 240, 255);
+  font-size: 200px;
+  font-style: italic;
+}
+
+.mainTitleShadow {
+  position: absolute;
+  z-index: -1;
+  color: black;
+  margin-top: 15px;
+  margin-left: 10px;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: white;
+
+  font-family: var(--home-title-font);
+  font-size: 200px;
+  font-style: italic;
+}
+
+.getPremium {
+  z-index: 5;
+  position: absolute;
+  top: 150px;
+  left: 90px;
+}

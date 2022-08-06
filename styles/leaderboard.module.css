@@ -1,0 +1,14 @@
+.leaderboard {
+  position: absolute;
+  z-index: 9;
+  margin-top: 140px;
+  width: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media only screen and (max-width: 800px) {
+  .leaderboard {
+    width: 100%;
+  }
+}
