@@ -17,6 +17,7 @@ import RewardRoleDelDialog from '../../components/dashboard/RewardRoleDelDialog'
 import FullLoadingScreen from '../../components/FullLoadingScreen';
 import EmbedDialog from '../../components/dashboard/EmbedDialog';
 import DangerZoneOptionsDialog from '../../components/dashboard/DangerZoneOptionsDialog';
+import EditLeaderboard from '../../components/dashboard/EditLeaderboard';
 
 const drawerWidth = 240;
 const colorPrimary = muiTheme.palette.text.primary;
@@ -48,6 +49,8 @@ export default function EditGuildDashboard() {
   const [embedDialogOpen, setEmbedDialogOpen] = useState(false);
 
   const [dgzoneDialogOpen, setDgzoneDialongOpen] = useState(false);
+
+  const [editLbDialogOpen, setEditLbDialogOpen] = useState(false);
 
   // misc states
   const [currentSelectedRoprole, setCurrentSelectedRoprole] = useState<Roprole|null>(null);
@@ -90,6 +93,10 @@ export default function EditGuildDashboard() {
 
   function handleDgzoneDialogClose() {
     setDgzoneDialongOpen(false);
+  }
+
+  function handleEditLbDialogClose() {
+    setEditLbDialogOpen(false);
   }
 
   
@@ -291,7 +298,7 @@ export default function EditGuildDashboard() {
               <CDivider marginTop={3} marginBottom={3}/>
               
               <Button className={styles.sidebarButton} variant="contained"
-                onClick={undefined}
+                onClick={() => {setEditLbDialogOpen(true);}}
               >
                 {"Edit leaderboard"}
               </Button>
@@ -598,13 +605,21 @@ export default function EditGuildDashboard() {
                 roproles={roproles}
                 setRoproles={setRoproles}
               />
-
-              <EmbedDialog dialogOpen={embedDialogOpen} dialogClose={handleEmbedDialogClose} guild={guild} />
+              <EmbedDialog 
+                dialogOpen={embedDialogOpen} 
+                dialogClose={handleEmbedDialogClose} 
+                guild={guild} 
+              />
               <DangerZoneOptionsDialog 
                 dialogOpen={dgzoneDialogOpen}
                 dialogClose={handleDgzoneDialogClose}
                 guild={guild}
                 fetchGuildInfo={fetchGuildInfo}
+              />
+              <EditLeaderboard 
+                guild={guild}
+                dialogOpen={editLbDialogOpen}
+                dialogClose={handleEditLbDialogClose}
               />
 
             </div>

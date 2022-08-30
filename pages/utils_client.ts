@@ -39,7 +39,7 @@ export function buildGuildIconUrl(guildId: string, icon: string) {
 
 export async function rgetHttp<T = any>
   (url: string, headers?: object, options?: RGetOptions): Promise<RGetResponse<T>> {
-  const initHeader = {'Content-Type': 'application/json', ...(headers ? headers : [])};
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
   const res = await fetch(url, {
     method: 'GET',
     headers: initHeader
@@ -68,7 +68,7 @@ export async function rgetHttp<T = any>
 
 export async function rpostHttp<T = any>
   (url: string, headers?: object, body?: object, options?: RGetOptions): Promise<RGetResponse<T>> {
-  const initHeader = {'Content-Type': 'application/json', ...(headers ? headers : [])};
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
 
   const res = await fetch(url, {
     method: 'POST',
@@ -97,9 +97,40 @@ export async function rpostHttp<T = any>
   };
 }
 
+export async function rpatchHttp<T = any>
+  (url: string, headers?: object, body?: object, options?: RGetOptions): Promise<RGetResponse<T>> {
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
+
+  const res = await fetch(url, {
+    method: 'PATCH',
+    headers: initHeader,
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  if (res.status === 401) {
+    if (!options || options.redirUnauthedRes) {
+      location.replace(reqstr('/dashboard'));
+    }
+  }
+
+  let payload;
+  let fatal = null;
+  if (res.status === 200) {
+    payload = await res.json() as T;
+  } else {
+    payload = null;
+    fatal = await res.json() as EmboardServerError;
+  }
+  return {
+    status: res.status,
+    payload: payload,
+    fatal: fatal
+  };
+}
+
 export async function rdeleteHttp<T = any>
   (url: string, headers?: object, body?: object, options?: RGetOptions): Promise<RGetResponse<T>> {
-  const initHeader = {'Content-Type': 'application/json', ...(headers ? headers : [])};
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
 
   const res = await fetch(url, {
     method: 'DELETE',
@@ -172,4 +203,27 @@ export function getEntityNameOrNone<T extends EmboardDiscordEntity>(array: T[], 
   var prefix = '@';
   if (isChannelArray) prefix = '#';
   return `${prefix}${entity.name}`;
+}
+
+/**
+ * Check if a string is numeric
+ * @param toCheck The string to check
+ * @returns boolean
+ */
+export function isNumeric(toCheck: string): boolean {
+  return /^-?\d+$/.test(toCheck);
+}
+
+/**
+ * Discord Snowflake
+ */
+export type Snowflake = `${bigint}`;
+
+/**
+ * Check if given ID is a `Snowflake` parsable
+ * @param id The id to check
+ * @returns boolean
+ */
+export function isSnowflake(id: string): id is Snowflake {
+  return BigInt(id).toString() === id;
 }

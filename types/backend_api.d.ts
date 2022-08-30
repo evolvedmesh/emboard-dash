@@ -22,3 +22,8 @@ interface XLogChannelEndpointBody extends EditEndpointBody {
 interface XEditRoleEndpointBody extends EditEndpointBody {
   roleId: string
 }
+
+interface EditLeaderboardEndpointBody extends EditEndpointBody {
+  pointsToAdd: string
+  stagedIds: string[]
+}

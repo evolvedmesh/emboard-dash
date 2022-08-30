@@ -172,6 +172,32 @@ export async function rpostHttpNext<T = any>
   };
 }
 
+export async function rpatchHttpNext<T = any>
+  (url: string, headers?: object, body?: object): Promise<RGetResponse<T>> {
+  const initHeader = { 'Content-Type': 'application/json', ...(headers ? headers : []) };
+  const res =
+    await fetch(url, {
+      method: 'PATCH',
+      headers: initHeader,
+      body: body ? JSON.stringify(body) : undefined
+    });
+
+  let payload;
+  let fatal = null;
+  if (res.status == 200) {
+    payload = (await res.json()) as T;
+  } else {
+    payload = null;
+    fatal = await res.json() as EmboardServerError;
+  }
+
+  return {
+    status: res.status,
+    payload: payload,
+    fatal: fatal
+  };
+}
+
 export async function jwtSign
   (payload: object, key: string, options: jwt.SignOptions): Promise<string> {
   return new Promise(function (resolve, reject) {

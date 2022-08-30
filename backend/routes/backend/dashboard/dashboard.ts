@@ -2,7 +2,7 @@ import express from 'express';
 import {
   decryptPayload, emboardApiReqStr, isAuthed, jwtVerify,
   reportErrorHandler, tsenv, rgetHttpNext, authedGuildCheck, sendChangeLogEmbed,
-  okResponse, forbiddenResponse, unAuthorizedResponse, badRequestResponse
+  okResponse, forbiddenResponse, unAuthorizedResponse, badRequestResponse, rpatchHttpNext
 } from '../../../../pages/utils';
 import { rgetDiscord } from '../../../../pages/utils_client';
 
@@ -261,7 +261,7 @@ router.post('/edit/point_giver_role', isAuthed, async function (req, res) {
   }
 });
 
-router.delete('/edit/danger_zone/reset/:type', async function (req, res) {
+router.delete('/edit/danger_zone/reset/:type', isAuthed, async function (req, res) {
   try {
     const body = req.body as EditEndpointBody;
     const user = req.user! as User;
@@ -316,6 +316,35 @@ router.delete('/edit/danger_zone/reset/:type', async function (req, res) {
       { message: 'Danger zone type must be either \'leaderboard\' or \'settings\' or \'all\'' });
 
   } catch (e: any) {
+    return await reportErrorHandler(e, res);
+  }
+});
+
+router.patch('/edit/leaderboard', isAuthed, async function(req, res) {
+  try {
+    
+    const body = req.body as EditLeaderboardEndpointBody;
+    const user = req.user! as User;
+
+    // checks
+    if (!authedGuildCheck(user.guilds, body.guildId)) {
+      return forbiddenResponse(res);
+    }
+
+    const embApiRes = await rpatchHttpNext<EmboardGuild>(
+      emboardApiReqStr(`/emboard/add_points`),
+      { Authorization: tsenv.EMBOARD_API_KEY },
+      {
+        authorId: user.discordId,
+        stagedIds: body.stagedIds,
+        pointsToAdd: body.pointsToAdd,
+        guildId: body.guildId
+      }
+    );
+
+    return res.json(null).status(embApiRes.status);
+
+  } catch(e: any) {
     return await reportErrorHandler(e, res);
   }
 });
