@@ -27,3 +27,9 @@ interface EditLeaderboardEndpointBody extends EditEndpointBody {
   pointsToAdd: string
   stagedIds: string[]
 }
+
+interface SendEmbedEndpointBody extends EditEndpointBody {
+  guildId: string
+  channelId: string
+  payload: EmboardEmbed
+}

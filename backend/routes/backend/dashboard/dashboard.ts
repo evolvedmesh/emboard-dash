@@ -2,7 +2,7 @@ import express from 'express';
 import {
   decryptPayload, emboardApiReqStr, isAuthed, jwtVerify,
   reportErrorHandler, tsenv, rgetHttpNext, authedGuildCheck, sendChangeLogEmbed,
-  okResponse, forbiddenResponse, unAuthorizedResponse, badRequestResponse, rpatchHttpNext
+  okResponse, forbiddenResponse, unAuthorizedResponse, badRequestResponse, rpatchHttpNext, rpostHttpNext
 } from '../../../../pages/utils';
 import { rgetDiscord } from '../../../../pages/utils_client';
 
@@ -62,7 +62,13 @@ router.get('/mutual_guilds', isAuthed, async function (req, res) {
 
 router.get('/emboard_guild/:guildId', isAuthed, async function (req, res) {
   try {
+    const user = req.user! as User;
     const guildId = req.params.guildId as string;
+    // checks
+    if (!authedGuildCheck(user.guilds, guildId)) {
+      return forbiddenResponse(res);
+    }
+
     const embApiRes = await rgetHttpNext<EmboardGuild>(
       emboardApiReqStr(`/emboard/get_guild/${guildId}`),
       { Authorization: tsenv.EMBOARD_API_KEY }
@@ -75,6 +81,34 @@ router.get('/emboard_guild/:guildId', isAuthed, async function (req, res) {
 
     return res.status(200).json(
       { guildInfo: embApiRes.payload, guildConfig: dbRes });
+  } catch (e: any) {
+    return await reportErrorHandler(e, res);
+  }
+});
+
+
+router.post('/edit/send_embed', isAuthed, async function(req, res) {
+  try {
+    const user = req.user! as User;
+    const body = req.body as SendEmbedEndpointBody;
+
+    // checks
+    if (!authedGuildCheck(user.guilds, body.guildId)) {
+      return forbiddenResponse(res);
+    }
+    
+    const embApiRes = await rpostHttpNext(
+      emboardApiReqStr('/emboard/send_embed'),
+      { Authorization: tsenv.EMBOARD_API_KEY },
+      body
+    );
+
+    if (embApiRes.status !== 200) {
+      return res.status(embApiRes.status).json(null);
+    }
+
+    return res.status(200).json(null);
+
   } catch (e: any) {
     return await reportErrorHandler(e, res);
   }
@@ -331,7 +365,7 @@ router.patch('/edit/leaderboard', isAuthed, async function(req, res) {
       return forbiddenResponse(res);
     }
 
-    const embApiRes = await rpatchHttpNext<EmboardGuild>(
+    const embApiRes = await rpatchHttpNext(
       emboardApiReqStr(`/emboard/add_points`),
       { Authorization: tsenv.EMBOARD_API_KEY },
       {

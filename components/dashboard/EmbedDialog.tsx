@@ -1,10 +1,13 @@
 import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, 
   InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 import muiTheme from '../../pages/mui_theme';
 import { isMobile } from 'react-device-detect';
+import { backendDashboardReqStr, rpostHttp } from '../../pages/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
+import { useSnackbar } from 'notistack';
 
 const colorPrimary = muiTheme.palette.text.primary;
 
@@ -15,7 +18,11 @@ interface _P {
 }
 
 export default function EmbedDialog(props: _P) {
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+
   const { dialogOpen, dialogClose, guild } = props;
+
+  const [totalCharacters, setTotalCharacters] = useState(0);
 
   const [title, setTitle] = useState('');
   const [titleUrl, setTitleUrl] = useState('');
@@ -26,6 +33,19 @@ export default function EmbedDialog(props: _P) {
   const [image, setImage] = useState('');
   const [footerText, setFooterText] = useState('');
   const [channel, setChannel] = useState('');
+
+  function determineTotalCharacters() {
+    let chars = 0;
+    chars += title.length + desc.length + footerText.length;
+
+    for (let i = 0; i < fields.length; i++) {
+      chars += fields[i].name.length + fields[i].value.length;
+    }
+
+    return chars;
+  }
+
+  const totalCharColor = totalCharacters > 6000 ? 'red' : 'white';
 
   function addField() {
     if (fields.length >= 25) return;
@@ -69,9 +89,57 @@ export default function EmbedDialog(props: _P) {
     resetEmbedValues();
   }
 
-  function sendEmbed() {
-    // TODO: api call
+  async function sendEmbed() {
+    // checks
+    if (totalCharacters > 6000) {
+      sendErrorMsg(400, {enqueueSnackbar, closeSnackbar}, 
+        false, false, 'Cannot send! Total above 6k characters!');
+      return;
+    }
+    if (channel.trim() === '') {
+      sendErrorMsg(400, {enqueueSnackbar, closeSnackbar}, 
+        false, false, 'Cannot send! Please pick a channel to send!');
+      return;
+    }
+    if (title.trim() === '' && desc.trim() === '') {
+      sendErrorMsg(400, {enqueueSnackbar, closeSnackbar}, 
+        false, false, 'Cannot send! Either title or description must be filled!');
+      return;
+    }
+
+    const res = await rpostHttp(
+      backendDashboardReqStr('/edit/send_embed'),
+      {},
+      {
+        guildId: guild.id,
+        channelId: channel,
+        payload: {
+          title: title,
+          url: titleUrl,
+          description: desc,
+          color: color,
+          thumbnail: {
+            url: thumbnail
+          },
+          image: {
+            url: image
+          },
+          fields: fields
+        }
+      }
+    );
+    if (res.status !== 200) {
+      sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
+        true, true);
+    } else {
+      sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Embed sent!');
+    }
   }
+
+  useEffect(function() {
+    setTotalCharacters(determineTotalCharacters());
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, desc, fields, footerText]);
 
   return (
     <Dialog open={dialogOpen} onClose={dialogCloseActions}>
@@ -80,7 +148,8 @@ export default function EmbedDialog(props: _P) {
       <DialogContent>
 
         <Typography gutterBottom sx={{fontSize: 13, mb: 2}}>
-          Note: Total embed character limit is set at 6000 characters by discord!
+          Note: Total embed character limit is set at 6000 characters by discord! <br/>
+          <p style={{color: totalCharColor}}>{totalCharacters}</p>
         </Typography>
 
         <TextField 
