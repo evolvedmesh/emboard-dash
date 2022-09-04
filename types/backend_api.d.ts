@@ -33,3 +33,7 @@ interface SendEmbedEndpointBody extends EditEndpointBody {
   channelId: string
   payload: EmboardEmbed
 }
+
+interface RoleOnPointEndpointBody extends EditEndpointBody {
+  payload: Array<Roprole>
+}

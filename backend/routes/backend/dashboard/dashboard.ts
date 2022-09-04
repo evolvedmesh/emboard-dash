@@ -87,7 +87,7 @@ router.get('/emboard_guild/:guildId', isAuthed, async function (req, res) {
 });
 
 
-router.post('/edit/send_embed', isAuthed, async function(req, res) {
+router.post('/edit/send_embed', isAuthed, async function (req, res) {
   try {
     const user = req.user! as User;
     const body = req.body as SendEmbedEndpointBody;
@@ -96,7 +96,7 @@ router.post('/edit/send_embed', isAuthed, async function(req, res) {
     if (!authedGuildCheck(user.guilds, body.guildId)) {
       return forbiddenResponse(res);
     }
-    
+
     const embApiRes = await rpostHttpNext(
       emboardApiReqStr('/emboard/send_embed'),
       { Authorization: tsenv.EMBOARD_API_KEY },
@@ -354,9 +354,9 @@ router.delete('/edit/danger_zone/reset/:type', isAuthed, async function (req, re
   }
 });
 
-router.patch('/edit/leaderboard', isAuthed, async function(req, res) {
+router.patch('/edit/leaderboard', isAuthed, async function (req, res) {
   try {
-    
+
     const body = req.body as EditLeaderboardEndpointBody;
     const user = req.user! as User;
 
@@ -378,7 +378,42 @@ router.patch('/edit/leaderboard', isAuthed, async function(req, res) {
 
     return res.json(null).status(embApiRes.status);
 
-  } catch(e: any) {
+  } catch (e: any) {
+    return await reportErrorHandler(e, res);
+  }
+});
+
+router.post('/edit/role_on_point', async function (req, res) {
+  try {
+
+    const body = req.body as RoleOnPointEndpointBody;
+    const user = req.user! as User;
+
+    // checks
+    if (!authedGuildCheck(user.guilds, body.guildId)) {
+      return forbiddenResponse(res);
+    }
+
+    const locals = req.app.locals as ExpressLocals;
+    const dbRes = await locals.guildConfigCol
+      .findOneAndUpdate({ guildId: body.guildId }, { $set: { roproles: body.payload } });
+
+    const configDoc = dbRes.value as unknown as GuildConfigDoc;
+
+    let updatedRopRolesString = '';
+    for (let i = 0; i < configDoc.roproles!.length; i++) {
+      const elem = configDoc.roproles![i];
+      updatedRopRolesString += `\n**${elem.points}** -> <@&${elem.id}>`;
+    }
+
+    await sendChangeLogEmbed(
+      body.guildId,
+      configDoc.botlogchan,
+      `<@${user.discordId}> updated a reward role!\n${updatedRopRolesString}`);
+
+    return res.json(null).status(200);
+
+  } catch (e: any) {
     return await reportErrorHandler(e, res);
   }
 });

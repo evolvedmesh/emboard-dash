@@ -15,7 +15,6 @@ export async function mutualGuildsEndpoint(
     setGuilds(res.payload!);
   } else {
     setIsGuildsFetchComplete(true);
-    // TODO: error notification
   }
 }
 

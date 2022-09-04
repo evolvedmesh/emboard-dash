@@ -1,7 +1,10 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormHelperText, InputLabel, 
   MenuItem, Select, TextField } from "@mui/material";
+import { useSnackbar } from "notistack";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import muiTheme from '../../pages/mui_theme';
+import { backendDashboardReqStr, rpostHttp } from "../../pages/utils_client";
+import { sendErrorMsg, sendSuccessSnackMsg } from "../../pages/utils_client_hooks";
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 
 interface _P {
@@ -13,6 +16,8 @@ interface _P {
   setRoproles: Dispatch<SetStateAction<Roprole[]>>
 }
 export default function RewardRoleDialog(props: _P) {
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+
   const { guild, roprole, roproles, dialogOpen, dialogClose, setRoproles } = props;
 
   const [newPoints, setNewPoints] = useState<string>('');
@@ -29,7 +34,7 @@ export default function RewardRoleDialog(props: _P) {
     dialogClose();
   }
 
-  function updateOrCreate() {
+  async function updateOrCreate() {
     if (!isPointsFieldError && !isRoleFieldError) {
       const samePointsMatch = roproles.find((rr) => rr.points === newPoints);
       if (samePointsMatch) {
@@ -45,12 +50,33 @@ export default function RewardRoleDialog(props: _P) {
         const el = roproles.findIndex((rr) => rr.id === roprole.id);
         const rrCopy = [...roproles];
         rrCopy[el] = {id: roleId, points: newPoints};
-        // TODO: api call here
+        const res = await rpostHttp(
+          backendDashboardReqStr('/edit/role_on_point'),
+          {},
+          {guildId: guild.id, payload: rrCopy}
+        );
+        if (res.status !== 200) {
+          sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
+            true, true);
+        } else {
+          sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Updated!');
+        }
         setRoproles(rrCopy);
       } else {
         // create
-        // TODO: api call here
-        setRoproles([...roproles, {id: roleId, points: newPoints}]);
+        const newRopRoles = [...roproles, {id: roleId, points: newPoints}];
+        const res = await rpostHttp(
+          backendDashboardReqStr('/edit/role_on_point'),
+          {},
+          {guildId: guild.id, payload: newRopRoles}
+        );
+        if (res.status !== 200) {
+          sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
+            true, true);
+        } else {
+          sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Updated!');
+        }
+        setRoproles(newRopRoles);
       }
       onCloseActions();
     }

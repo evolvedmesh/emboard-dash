@@ -141,6 +141,7 @@ export default function EditGuildDashboard() {
       const pgName = res.payload ? 
           (isMobile ? res.payload!.guildInfo.name : `edit_server -> ${res.payload!.guildInfo.name}`) : 'edit_server';
       setCurrentPage(pgName);
+      setRoproles(res.payload!.guildConfig.roproles ? res.payload!.guildConfig.roproles : []);
     }
   }
   
@@ -599,6 +600,7 @@ export default function EditGuildDashboard() {
                 setRoproles={setRoproles}
               />
               <RewardRoleDelDialog 
+                guild={guild} 
                 dialogOpen={delRoproleDialogOpen}
                 dialogClose={handleDelRoproleDialogClose}
                 toDelRoproleIndex={currentToDelRoproleIndex}
