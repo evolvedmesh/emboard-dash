@@ -18,6 +18,7 @@ import FullLoadingScreen from '../../components/FullLoadingScreen';
 import EmbedDialog from '../../components/dashboard/EmbedDialog';
 import DangerZoneOptionsDialog from '../../components/dashboard/DangerZoneOptionsDialog';
 import EditLeaderboard from '../../components/dashboard/EditLeaderboard';
+import CleanLeaderboardDialog from '../../components/dashboard/CleanLeaderboardDialog';
 
 const drawerWidth = 240;
 const colorPrimary = muiTheme.palette.text.primary;
@@ -51,6 +52,8 @@ export default function EditGuildDashboard() {
   const [dgzoneDialogOpen, setDgzoneDialongOpen] = useState(false);
 
   const [editLbDialogOpen, setEditLbDialogOpen] = useState(false);
+  
+  const [cleanLeaderboardDialogOpen, setCleanLeaderboardDialogOpen] = useState(false);
 
   // misc states
   const [currentSelectedRoprole, setCurrentSelectedRoprole] = useState<Roprole|null>(null);
@@ -97,6 +100,10 @@ export default function EditGuildDashboard() {
 
   function handleEditLbDialogClose() {
     setEditLbDialogOpen(false);
+  }
+
+  function handleCleanLeaderboardDialogClose() {
+    setCleanLeaderboardDialogOpen(false);
   }
 
   
@@ -303,6 +310,14 @@ export default function EditGuildDashboard() {
               >
                 {"Edit leaderboard"}
               </Button>
+
+              <Button className={styles.sidebarButton} variant="contained"
+                onClick={() => {setCleanLeaderboardDialogOpen(true);}}
+              >
+                {"Clean leaderboard"}
+              </Button>
+
+              <CDivider marginTop={3} marginBottom={3}/>
 
               <Button className={styles.sidebarButton} variant="contained" onClick={() => {setEmbedDialogOpen(true);}}>
                 {"Send embed"}
@@ -622,6 +637,11 @@ export default function EditGuildDashboard() {
                 guild={guild}
                 dialogOpen={editLbDialogOpen}
                 dialogClose={handleEditLbDialogClose}
+              />
+              <CleanLeaderboardDialog 
+                guild={guild}
+                dialogOpen={cleanLeaderboardDialogOpen}
+                dialogClose={handleCleanLeaderboardDialogClose}
               />
 
             </div>

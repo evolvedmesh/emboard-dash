@@ -383,7 +383,7 @@ router.patch('/edit/leaderboard', isAuthed, async function (req, res) {
   }
 });
 
-router.post('/edit/role_on_point', async function (req, res) {
+router.post('/edit/role_on_point', isAuthed, async function (req, res) {
   try {
 
     const body = req.body as RoleOnPointEndpointBody;
@@ -412,6 +412,32 @@ router.post('/edit/role_on_point', async function (req, res) {
       `<@${user.discordId}> updated a reward role!\n${updatedRopRolesString}`);
 
     return res.json(null).status(200);
+
+  } catch (e: any) {
+    return await reportErrorHandler(e, res);
+  }
+});
+
+router.patch('/edit/clean_leaderboard', isAuthed, async function (req, res) {
+  try {
+
+    const body = req.body as RoleOnPointEndpointBody;
+    const user = req.user! as User;
+
+    // checks
+    if (!authedGuildCheck(user.guilds, body.guildId)) {
+      return forbiddenResponse(res);
+    }
+
+    const embApiRes = await rpatchHttpNext(
+      emboardApiReqStr(`/emboard/clean_leaderboard`),
+      { Authorization: tsenv.EMBOARD_API_KEY },
+      {
+        guildId: body.guildId
+      }
+    );
+
+    return res.json(null).status(embApiRes.status);
 
   } catch (e: any) {
     return await reportErrorHandler(e, res);
