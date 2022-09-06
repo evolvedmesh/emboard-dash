@@ -22,31 +22,36 @@ export default function EditLeaderboard(props: _P) {
   const [pointsToAddFieldErrorText, setPointsToAddFieldErrorText] = useState('');
   const [idStagingBucket, setIdStagingBucket] = useState('');
   const [pointsToAddToStagedIds, setPointsToAddToStagedIds] = useState('');
+  const [isPointsAdding, SetIsPointsAdding] = useState(false);
 
   async function addPointsToStaged() {
-    const res = await rpatchHttp(
-      backendDashboardReqStr('/edit/leaderboard'),
-      {},
-      {
-        guildId: guild.id,
-        stagedIds: stagedIds,
-        pointsToAdd: pointsToAddToStagedIds
+    if (!isPointsAdding) {
+      SetIsPointsAdding(true);
+      const res = await rpatchHttp(
+        backendDashboardReqStr('/edit/leaderboard'),
+        {},
+        {
+          guildId: guild.id,
+          stagedIds: stagedIds,
+          pointsToAdd: pointsToAddToStagedIds
+        }
+      );
+      
+      if (res.status !== 200) {
+        sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
+          true, true);
+      } else {
+        sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Added Points to users!');
+        setStagedIds([]);
+        setIsDiscordIDEntryFieldError(false);
+        setDiscordIDEntryFieldErrorText('');
+        setIsPointsToAddFieldError(false);
+        setPointsToAddFieldErrorText('');
+        setIdStagingBucket('');
+        setPointsToAddToStagedIds('');
+        dialogClose();
       }
-    );
-    
-    if (res.status !== 200) {
-      sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
-        true, true);
-    } else {
-      sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Added Points to users!');
-      setStagedIds([]);
-      setIsDiscordIDEntryFieldError(false);
-      setDiscordIDEntryFieldErrorText('');
-      setIsPointsToAddFieldError(false);
-      setPointsToAddFieldErrorText('');
-      setIdStagingBucket('');
-      setPointsToAddToStagedIds('');
-      dialogClose();
+      SetIsPointsAdding(false);
     }
   }
   
@@ -183,7 +188,8 @@ export default function EditLeaderboard(props: _P) {
           className={styles.dcardUpdateButton} 
           disabled={stagedIds.length === 0 ? true : false}
         >
-          {stagedIds.length === 0 ? 'Add points' : `Add points to ${stagedIds.length} users`}
+          {isPointsAdding ? 'Adding points...' : 
+            (stagedIds.length === 0 ? 'Add points' : `Add points to ${stagedIds.length} users`)}
         </Button>
         <Button onClick={dialogClose} variant="contained" className={styles.dcardUpdateButton}>
           {'Cancel'}
