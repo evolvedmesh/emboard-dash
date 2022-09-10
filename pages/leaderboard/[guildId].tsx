@@ -4,6 +4,10 @@ import dashStyles from '../../styles/dashboard/dashboard.module.css';
 import styles from '../../styles/leaderboard.module.css';
 import MUIDataTable, { MUIDataTableOptions } from "mui-datatables";
 import Head from 'next/head';
+import { backendDashboardReqStr, rgetHttp } from '../utils_client';
+import { sendErrorMsg } from '../utils_client_hooks';
+import { useSnackbar } from 'notistack';
+import FullLoadingScreen from '../../components/FullLoadingScreen';
 
 const muidtOptions: MUIDataTableOptions = {
   filter: false,
@@ -24,16 +28,32 @@ const muidtColumns = [
 
 export default function Leaderboard() {
 
+  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+
   const [domReady, setDomReady] = useState(false);
-  const [lbGuild, setLbGuild] = useState<EmboardGuild|null>(null);
+  const [lbGuildName, setLbGuildName] = useState<string>('');
   const [lb, setLb] = useState<EmboardPointDoc[]>([]);
+  const [isApiCallFinished, SetIsApiCallFinished] = useState(false);
 
   async function getLb() {
-    // TODO: api call
+    SetIsApiCallFinished(false);
+    const guildId = window.location.pathname.split('/').pop();
+    const res = await rgetHttp<LeaderboardEndpoint>(
+      backendDashboardReqStr(`/emboard_guild/leaderboard/${guildId}`)
+    );
+    if (res.status !== 200) {
+      sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
+        true, true);
+    } else {
+      setLbGuildName(res.payload!.guildName);
+      setLb(res.payload!.leaderboard);
+    }
+    SetIsApiCallFinished(true);
   }
 
   function getTable() {
     const arr: LeaderboardTableDataObject[] = [];
+    if (lb === undefined) return [];
     for (let i = 0; i < lb.length; i++) {
       arr.push({
         rank: i + 1,
@@ -48,6 +68,7 @@ export default function Leaderboard() {
   useEffect(function() {
     setDomReady(true);
     getLb();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -65,10 +86,10 @@ export default function Leaderboard() {
             Leaderboard
           </Typography>
           <Typography className={dashStyles.appbarTitleSlash}>
-            {lbGuild ? '|' : null}
+            {lbGuildName == '' ? null : '|'}
           </Typography>
           <Typography className={dashStyles.appbarSubtitle}>
-            {lbGuild ? lbGuild.name : null}
+            {lbGuildName ? lbGuildName : null}
           </Typography>
 
         </Toolbar>
@@ -77,15 +98,19 @@ export default function Leaderboard() {
       {
         domReady ? 
 
+        isApiCallFinished ? 
+
         <div className={styles.leaderboard}>
           <MUIDataTable
-            title={''}
+            title={lbGuildName === '' ? '' : lbGuildName}
             data={getTable()}
             options={muidtOptions}
             columns={muidtColumns}
           /> 
         </div>
-        
+
+        : <FullLoadingScreen/>
+
         : null
       }
 

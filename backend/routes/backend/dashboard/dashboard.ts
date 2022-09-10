@@ -60,7 +60,7 @@ router.get('/mutual_guilds', isAuthed, async function (req, res) {
   }
 });
 
-router.get('/emboard_guild/:guildId', isAuthed, async function (req, res) {
+router.get('/emboard_guild/guild_data/:guildId', isAuthed, async function (req, res) {
   try {
     const user = req.user! as User;
     const guildId = req.params.guildId as string;
@@ -73,14 +73,41 @@ router.get('/emboard_guild/:guildId', isAuthed, async function (req, res) {
       emboardApiReqStr(`/emboard/get_guild/${guildId}`),
       { Authorization: tsenv.EMBOARD_API_KEY }
     );
-    const guildCol = (req.app.locals as ExpressLocals).guildConfigCol;
-    const dbRes = await guildCol.findOne<GuildConfigDoc>({ guildId: guildId });
+    const guildConfigCol = (req.app.locals as ExpressLocals).guildConfigCol;
+    const dbRes = await guildConfigCol.findOne<GuildConfigDoc>({ guildId: guildId });
     if (embApiRes.status !== 200 && !dbRes) {
       return res.status(embApiRes.status).json(null);
     }
 
     return res.status(200).json(
       { guildInfo: embApiRes.payload, guildConfig: dbRes });
+  } catch (e: any) {
+    return await reportErrorHandler(e, res);
+  }
+});
+
+router.get('/emboard_guild/leaderboard/:guildId', async function (req, res) {
+  try {
+    const guildId = req.params.guildId as string;
+    
+    const pointsCol = (req.app.locals as ExpressLocals).pointsCol;
+    const dbResPointsCol = await pointsCol.find({ guildId: guildId }).toArray();
+    if (!dbResPointsCol) {
+      return res.status(404).json(null);
+    }
+    if (dbResPointsCol.length == 0) {
+      return res.status(404).json(null);
+    }
+
+    const embApiRes = await rgetHttpNext<EmboardGuild>(
+      emboardApiReqStr(`/emboard/get_guild/${guildId}`),
+      { Authorization: tsenv.EMBOARD_API_KEY }
+    );
+
+    return res.status(200).json({
+      guildName: embApiRes.payload!.name,
+      leaderboard: dbResPointsCol.sort((a,b) => parseInt(b.points) - parseInt(a.points))
+    });
   } catch (e: any) {
     return await reportErrorHandler(e, res);
   }

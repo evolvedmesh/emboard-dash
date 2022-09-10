@@ -3,6 +3,11 @@ interface GuildEndpoint {
   guildConfig: GuildConfigDoc
 }
 
+interface LeaderboardEndpoint {
+  guildName: string
+  leaderboard: Array<EmboardPointDoc>
+}
+
 /**
  * POST ENDPOINTS
  */

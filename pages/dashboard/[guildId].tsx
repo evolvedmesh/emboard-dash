@@ -137,7 +137,7 @@ export default function EditGuildDashboard() {
   async function fetchGuildInfo() {
     const guildId = window.location.pathname.split('/').pop();
     const res = await rgetHttp<GuildEndpoint>(
-      backendDashboardReqStr(`/emboard_guild/${guildId}`)
+      backendDashboardReqStr(`/emboard_guild/guild_data/${guildId}`)
     );
     if (res.status !== 200) {
       sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
