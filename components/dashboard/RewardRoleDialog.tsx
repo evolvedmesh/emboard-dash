@@ -2,9 +2,9 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl,
   MenuItem, Select, TextField } from "@mui/material";
 import { useSnackbar } from "notistack";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import muiTheme from '../../pages/mui_theme';
-import { backendDashboardReqStr, rpostHttp } from "../../pages/utils_client";
-import { sendErrorMsg, sendSuccessSnackMsg } from "../../pages/utils_client_hooks";
+import muiTheme from '../../util_client/mui_theme';
+import { backendDashboardReqStr, rpostHttp } from "../../util_client/utils_client";
+import { sendErrorMsg, sendSuccessSnackMsg } from "../../util_client/utils_client_hooks";
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 
 interface _P {

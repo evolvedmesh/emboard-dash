@@ -16,6 +16,7 @@
     "connect-mongo": "^4.6.0",
     "cors": "^2.8.5",
     "cross-fetch": "^3.1.4",
+    "dotenv": "^16.0.3",
     "express": "^4.17.1",
     "express-session": "^1.17.2",
     "helmet": "^4.6.0",
@@ -33,7 +34,6 @@
     "react-colorful": "^5.5.1",
     "react-device-detect": "^2.1.2",
     "react-dom": "17.0.2",
-    "ts-dotenv": "^0.8.3",
     "uniqid": "^5.4.0"
   },
   "devDependencies": {

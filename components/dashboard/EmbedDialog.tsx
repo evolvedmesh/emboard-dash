@@ -3,10 +3,10 @@ import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, Fo
 import React, { useEffect, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
-import muiTheme from '../../pages/mui_theme';
+import muiTheme from '../../util_client/mui_theme';
 import { isMobile } from 'react-device-detect';
-import { backendDashboardReqStr, rpostHttp } from '../../pages/utils_client';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
+import { backendDashboardReqStr, rpostHttp } from '../../util_client/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
 import { useSnackbar } from 'notistack';
 
 const colorPrimary = muiTheme.palette.text.primary;
@@ -131,6 +131,7 @@ export default function EmbedDialog(props: _P) {
     if (res.status !== 200) {
       sendErrorMsg(res.status, {enqueueSnackbar, closeSnackbar}, 
         true, true);
+      console.log(res);
     } else {
       sendSuccessSnackMsg({enqueueSnackbar, closeSnackbar}, false, 'Embed sent!');
     }

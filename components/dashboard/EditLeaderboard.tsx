@@ -1,8 +1,8 @@
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, TextField, Typography } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { useEffect, useState } from 'react';
-import { backendDashboardReqStr, isNumeric, isSnowflake, rpatchHttp } from '../../pages/utils_client';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
+import { backendDashboardReqStr, isNumeric, isSnowflake, rpatchHttp } from '../../util_client/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 
 interface _P {

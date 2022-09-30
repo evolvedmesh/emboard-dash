@@ -1,8 +1,8 @@
 import { Button, Dialog, DialogActions, DialogTitle } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import React, { Dispatch, SetStateAction } from 'react';
-import { backendDashboardReqStr, rpostHttp } from '../../pages/utils_client';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
+import { backendDashboardReqStr, rpostHttp } from '../../util_client/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 
 interface _P {

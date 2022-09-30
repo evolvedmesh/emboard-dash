@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material';
 import React from 'react';
-import { EMBOARD_INV_URL } from '../../pages/constants';
+import { EMBOARD_INV_URL } from '../../util_client/constants';
 
 export default function NoGuildsResponse() {
   return (

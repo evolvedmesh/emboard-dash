@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 import { useSnackbar } from 'notistack';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
-import { backendDashboardReqStr, rpatchHttp } from '../../pages/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
+import { backendDashboardReqStr, rpatchHttp } from '../../util_client/utils_client';
 
 interface _P {
   guild: EmboardGuild

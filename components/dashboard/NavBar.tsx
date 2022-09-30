@@ -4,13 +4,13 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { useAtom } from 'jotai';
 import { useSnackbar } from 'notistack';
 import React, { useEffect, useState } from 'react';
-import { logoutReq } from '../../pages/client_requests';
+import { logoutReq } from '../../util_client/client_requests';
 import { currentPageDashboard, 
   sidebarOpen, 
-  userState} from '../../pages/state_bucket';
-import { backendAuthReqStr, buildAvatarUrl, reqstr, rgetHttp } from '../../pages/utils_client';
+  userState} from '../../util_client/state_bucket';
+import { backendAuthReqStr, buildAvatarUrl, reqstr, rgetHttp } from '../../util_client/utils_client';
 import styles from '../../styles/dashboard/dashboard.module.css';
-import { sendErrorMsg } from '../../pages/utils_client_hooks';
+import { sendErrorMsg } from '../../util_client/utils_client_hooks';
 import { isMobile } from 'react-device-detect';
 import Link from 'next/link';
 

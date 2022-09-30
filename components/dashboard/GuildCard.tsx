@@ -2,8 +2,8 @@ import { Box, Card, CardContent, CardMedia,
   Typography } from '@mui/material';
 import Link from 'next/link';
 import React from 'react';
-import { IMG_NOT_FOUND } from '../../pages/constants';
-import { buildGuildIconUrl, reqstr } from '../../pages/utils_client';
+import { IMG_NOT_FOUND } from '../../util_client/constants';
+import { buildGuildIconUrl, reqstr } from '../../util_client/utils_client';
 import styles from '../../styles/dashboard/guilds.dashboard.module.css';
 
 interface _P {

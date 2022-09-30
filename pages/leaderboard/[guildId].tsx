@@ -4,8 +4,8 @@ import dashStyles from '../../styles/dashboard/dashboard.module.css';
 import styles from '../../styles/leaderboard.module.css';
 import MUIDataTable, { MUIDataTableOptions } from "mui-datatables";
 import Head from 'next/head';
-import { backendDashboardReqStr, rgetHttp } from '../utils_client';
-import { sendErrorMsg } from '../utils_client_hooks';
+import { backendDashboardReqStr, rgetHttp } from '../../util_client/utils_client';
+import { sendErrorMsg } from '../../util_client/utils_client_hooks';
 import { useSnackbar } from 'notistack';
 import FullLoadingScreen from '../../components/FullLoadingScreen';
 

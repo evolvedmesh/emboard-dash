@@ -4,14 +4,15 @@ import { Avatar, Box, Button, Card, CardActions, CardContent,
 import React, { useEffect, useState } from 'react';
 import Layout from './Layout';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
-import { currentPageDashboard, sidebarOpen } from '../state_bucket';
+import { currentPageDashboard, sidebarOpen } from '../../util_client/state_bucket';
 import { useAtom } from 'jotai';
-import { backendDashboardReqStr, getEntityNameOrNone, reqstr, rgetHttp, rpostHttp } from '../utils_client';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../utils_client_hooks';
+import { backendDashboardReqStr, getEntityNameOrNone, reqstr, rgetHttp, 
+  rpostHttp } from '../../util_client/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
 import { useSnackbar } from 'notistack';
 import { isMobile } from 'react-device-detect';
 import CDivider from '../../components/Divider';
-import muiTheme from '../mui_theme';
+import muiTheme from '../../util_client/mui_theme';
 import RewardRoleDialog from '../../components/dashboard/RewardRoleDialog';
 import RewardRoleDelDialog from '../../components/dashboard/RewardRoleDelDialog';
 import FullLoadingScreen from '../../components/FullLoadingScreen';

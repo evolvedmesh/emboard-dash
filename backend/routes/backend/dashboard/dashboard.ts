@@ -3,8 +3,8 @@ import {
   decryptPayload, emboardApiReqStr, isAuthed, jwtVerify,
   reportErrorHandler, tsenv, rgetHttpNext, authedGuildCheck, sendChangeLogEmbed,
   okResponse, forbiddenResponse, unAuthorizedResponse, badRequestResponse, rpatchHttpNext, rpostHttpNext
-} from '../../../../pages/utils';
-import { rgetDiscord } from '../../../../pages/utils_client';
+} from '../../../utils';
+import { rgetDiscord } from '../../../../util_client/utils_client';
 
 const router = express.Router();
 

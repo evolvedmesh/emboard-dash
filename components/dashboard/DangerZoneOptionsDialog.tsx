@@ -2,8 +2,8 @@ import { Button, Card, Checkbox, Dialog, DialogContent, DialogTitle, FormControl
 import React, { useState } from 'react';
 import { useSnackbar } from 'notistack';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
-import { backendDashboardReqStr, rdeleteHttp } from '../../pages/utils_client';
-import { sendErrorMsg, sendSuccessSnackMsg } from '../../pages/utils_client_hooks';
+import { backendDashboardReqStr, rdeleteHttp } from '../../util_client/utils_client';
+import { sendErrorMsg, sendSuccessSnackMsg } from '../../util_client/utils_client_hooks';
 
 interface _P {
   dialogOpen: boolean

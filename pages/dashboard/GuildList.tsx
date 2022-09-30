@@ -1,7 +1,7 @@
 import { CircularProgress } from '@mui/material';
 import { useAtom } from 'jotai';
 import React from 'react';
-import { guildListFetchState, userGuilds } from '../state_bucket';
+import { guildListFetchState, userGuilds } from '../../util_client/state_bucket';
 import styles from '../../styles/dashboard/dashboard.module.css';
 import NoGuildsResponse from '../../components/dashboard/NoGuildsResponse';
 import GuildCard from '../../components/dashboard/GuildCard';

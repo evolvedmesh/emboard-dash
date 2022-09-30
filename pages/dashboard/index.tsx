@@ -2,11 +2,11 @@ import { Fragment, useEffect, useState } from "react";
 import NotLoggedIn from "../../components/NotLoggedIn";
 import { backendAuthReqStr, 
   backendDashboardReqStr, 
-  getBackendUrl, rgetHttp } from "../utils_client";
-import { sendErrorMsg } from "../utils_client_hooks";
+  getBackendUrl, rgetHttp } from "../../util_client/utils_client";
+import { sendErrorMsg } from "../../util_client/utils_client_hooks";
 import { useSnackbar } from "notistack";
 import { currentPageDashboard, guildListFetchState, userGuilds, 
-  userState } from "../state_bucket";
+  userState } from "../../util_client/state_bucket";
 import { useAtom } from "jotai";
 import Layout from "./Layout";
 import GuildList from "./GuildList";

@@ -1,5 +1,5 @@
 /* eslint-disable max-len */
-export const BACKEND='http://localhost:443';
+export const BACKEND='https://localhost:443';
 export const BACKEND_DEV='http://localhost:3001';
 
 export const UNDRAW_NOTAUTHED= 'https://i.ibb.co/j4RH7XC/undraw-authentication-fsn5.png';

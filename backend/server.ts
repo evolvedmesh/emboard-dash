@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import https from 'https';
 import express from 'express';
 import cors from 'cors';
@@ -11,10 +12,10 @@ import next from 'next';
 import nc from 'next-connect';
 import backendRoute from './routes/backend/backend';
 import { getCorrectDomain, 
-  getDbUrlEnv, tsenv, getDbName } from '../pages/utils';
+  getDbUrlEnv, tsenv, getDbName } from './utils';
 import mongoose from 'mongoose';
-import { isDev } from '../pages/utils_client';
-import { DAYS_5_IN_MILLISECONDS } from '../pages/constants';
+import { isDev } from '../util_client/utils_client';
+import { DAYS_5_IN_MILLISECONDS } from '../util_client/constants';
 
 const port = isDev() ? 3001 : 443;
 const hostname = isDev() ? 'localhost' : '0.0.0.0';

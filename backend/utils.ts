@@ -1,29 +1,28 @@
 import fetch from 'cross-fetch';
 import uniqid from 'uniqid';
 import { NextFunction, Request, Response } from 'express';
-import { load as loadEnv } from 'ts-dotenv';
-import { isDev } from './utils_client';
-import { ERR_CODE_PREFIX } from './constants';
+import { isDev } from '../util_client/utils_client';
+import { ERR_CODE_PREFIX } from '../util_client/constants';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 
-export const tsenv = loadEnv({
-  CLIENT_ID: String,
-  CLIENT_ID_DEV: String,
-  CLIENT_SECRET: String,
-  CLIENT_SECRET_DEV: String,
-  DB: String,
-  DB_DEV: String,
-  SESSION_SECRET: String,
-  AT_SECRET: String,
-  AT_ENC_KEY: String,
-  AT_ENV_IV: String,
-  EMBOARD_API: String,
-  EMBOARD_API_DEV: String,
-  EMBOARD_API_KEY: String,
-  ERR_LOG_CHANNEL: String,
-  ERR_LOG_CHANNEL_DEV: String
-});
+export const tsenv = {
+  CLIENT_ID: process.env.CLIENT_ID as string,
+  CLIENT_ID_DEV: process.env.CLIENT_ID_DEV as string,
+  CLIENT_SECRET: process.env.CLIENT_SECRET as string,
+  CLIENT_SECRET_DEV: process.env.CLIENT_SECRET_DEV as string,
+  DB: process.env.DB as string,
+  DB_DEV: process.env.DB_DEV as string,
+  SESSION_SECRET: process.env.SESSION_SECRET as string,
+  AT_SECRET: process.env.AT_SECRET as string,
+  AT_ENC_KEY: process.env.AT_ENC_KEY as string,
+  AT_ENV_IV: process.env.AT_ENV_IV as string,
+  EMBOARD_API: process.env.EMBOARD_API as string,
+  EMBOARD_API_DEV: process.env.EMBOARD_API_DEV as string,
+  EMBOARD_API_KEY: process.env.EMBOARD_API_KEY as string,
+  ERR_LOG_CHANNEL: process.env.ERR_LOG_CHANNEL as string,
+  ERR_LOG_CHANNEL_DEV: process.env.ERR_LOG_CHANNEL_DEV as string
+};
 
 /**
  * Utils

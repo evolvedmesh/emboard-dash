@@ -12,13 +12,13 @@ export default function NewFieldEmbedDialog(props: _P) {
   const { dialogOpen, dialogClose } = props;
 
   const [title, setTitle] = useState('');
-  const [titleFieldError, setTitleFieldError] = useState(false);
-  const [titleFieldErrorText, setTitleFieldErrorText] = useState('');
+  const [titleFieldError, _setTitleFieldError] = useState(false);
+  const [titleFieldErrorText, _setTitleFieldErrorText] = useState('');
 
   
   const [desc, setDesc] = useState('');
-  const [descFieldError, setDescFieldError] = useState(false);
-  const [descFieldErrorText, setDescFieldErrorText] = useState('');
+  const [descFieldError, _setDescFieldError] = useState(false);
+  const [descFieldErrorText, _setDescFieldErrorText] = useState('');
 
   return (
     <Dialog open={dialogOpen} onClose={dialogClose}>

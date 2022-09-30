@@ -1,8 +1,8 @@
 import express from 'express';
 import passport from 'passport';
 import { discordLogout, isAuthed, jwtSign, encryptPayload, decryptPayload,
-  reportErrorHandler, tsenv } from '../../../../pages/utils';
-import { getBackendUrl, reqstr } from '../../../../pages/utils_client';
+  reportErrorHandler, tsenv } from '../../../utils';
+import { getBackendUrl, reqstr } from '../../../../util_client/utils_client';
 import OAUser from './db_oauth_user';
 import './discord_passport_strategy';
 import jwtDecode, { JwtPayload } from "jwt-decode";
