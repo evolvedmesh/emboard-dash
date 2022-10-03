@@ -1,6 +1,8 @@
 # buildables
 node_modules
 build
+build_server
 .next
 # confidential
 .env
+ssl_cert

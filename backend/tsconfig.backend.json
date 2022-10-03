@@ -2,7 +2,8 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "module": "commonjs",
-    "outDir": "transp",
+    "outDir": "../build_server",
     "noEmit": false,
-  }
+  },
+  "include": ["../backend", "../types"]
 }

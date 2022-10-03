@@ -3,8 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "ts-node --project backend/tsconfig.backend.json --files backend/server.ts",
-    "build": "next build",
-    "start": "NODE_ENV=production ts-node --transpile-only backend/server.ts",
+    "prod": "NODE_ENV=production node backend_server/index.js",
+    "build:client": "next build",
+    "build:server": "tsc --project backend/tsconfig.backend.json",
+    "build": "npm run build:client && npm run build:server",
     "lint": "next lint"
   },
   "dependencies": {
