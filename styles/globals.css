@@ -37,7 +37,6 @@ a {
 }
 
 .neonButton {
-  width: 170px;
   font-family: var(--home-title-font);
   font-weight: bolder;
   font-size: 20px;
