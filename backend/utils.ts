@@ -1,8 +1,7 @@
 import fetch from 'cross-fetch';
 import uniqid from 'uniqid';
 import { NextFunction, Request, Response } from 'express';
-import { isDev } from '../util_client/utils_client';
-import { ERR_CODE_PREFIX } from '../util_client/constants';
+import { BACKEND, BACKEND_DEV, ERR_CODE_PREFIX } from '../util_client/constants';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 
@@ -29,28 +28,41 @@ export const tsenv = {
  */
 /** */
 
+export function isDevB() {
+  return process.env.NODE_ENV !== 'production';
+}
+
+export function getBackendUrl() {
+  return isDevB() ? BACKEND_DEV : BACKEND;
+}
+
+export function reqstr(endpoint: string): string {
+  if (!endpoint.startsWith('/')) throw Error('\'/\' is not prepended');
+  return `${getBackendUrl()}${endpoint}`;
+}
+
 export function getCorrectDomain() {
-  return isDev() ? 'http://localhost:3001' : 'https://emboard.evolvedmesh.com';
+  return isDevB() ? 'http://localhost:3001' : 'https://emboard.evolvedmesh.com';
 }
 
 export function getClientIdEnv() {
-  return isDev() ? tsenv.CLIENT_ID_DEV : tsenv.CLIENT_ID;
+  return isDevB() ? tsenv.CLIENT_ID_DEV : tsenv.CLIENT_ID;
 }
 
 export function getClientSecretEnv() {
-  return isDev() ? tsenv.CLIENT_SECRET_DEV : tsenv.CLIENT_SECRET;
+  return isDevB() ? tsenv.CLIENT_SECRET_DEV : tsenv.CLIENT_SECRET;
 }
 
 export function getDbUrlEnv() {
-  return isDev() ? tsenv.DB_DEV : tsenv.DB;
+  return isDevB() ? tsenv.DB_DEV : tsenv.DB;
 }
 
 export function getDbName() {
-  return isDev() ? 'emboard_d_test' : 'Emboard_main';
+  return isDevB() ? 'emboard_d_test' : 'Emboard_main';
 }
 
 export function getEmboardApi() {
-  return isDev() ? tsenv.EMBOARD_API_DEV : tsenv.EMBOARD_API;
+  return isDevB() ? tsenv.EMBOARD_API_DEV : tsenv.EMBOARD_API;
 }
 
 export function emboardApiReqStr(endpoint: string) {
@@ -59,7 +71,7 @@ export function emboardApiReqStr(endpoint: string) {
 }
 
 export function getErrorLogChannel() {
-  return isDev() ? tsenv.ERR_LOG_CHANNEL_DEV : tsenv.ERR_LOG_CHANNEL;
+  return isDevB() ? tsenv.ERR_LOG_CHANNEL_DEV : tsenv.ERR_LOG_CHANNEL;
 }
 
 /**
@@ -108,7 +120,7 @@ export async function discordLogout(req: Request, res: Response) {
 }
 
 export async function reportErrorHandler(e: any, res: Response) {
-  if (isDev()) {
+  if (isDevB()) {
     console.log(e);
   }
   const eid = uniqid(ERR_CODE_PREFIX);

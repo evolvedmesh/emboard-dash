@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "ts-node --project backend/tsconfig.backend.json --files backend/server.ts",
-    "prod": "NODE_ENV=production node backend_server/index.js",
+    "prod": "cross-env NODE_ENV=production node build_server/backend/server.js",
     "build:client": "next build",
     "build:server": "tsc --project backend/tsconfig.backend.json",
     "build": "npm run build:client && npm run build:server",
@@ -51,6 +51,7 @@
     "@types/react": "17.0.36",
     "@types/react-dom": "^17.0.11",
     "@types/uniqid": "^5.3.1",
+    "cross-env": "^7.0.3",
     "eslint": "7.32.0",
     "eslint-config-next": "12.0.4",
     "ts-node": "^10.4.0",
