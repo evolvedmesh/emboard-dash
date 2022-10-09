@@ -1,6 +1,6 @@
 import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, 
   InputLabel, MenuItem, Select, TextField, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 import muiTheme from '../../util_client/mui_theme';

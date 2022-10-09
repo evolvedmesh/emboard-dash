@@ -2,14 +2,13 @@ import 'dotenv/config';
 import https from 'https';
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+// import helmet from 'helmet';
 import passport from 'passport';
 import expressSession from 'express-session';
 import MongoStore from 'connect-mongo';
 import path from 'path';
-import fs from 'fs';
+import fs from 'fs/promises';
 import next from 'next';
-import nc from 'next-connect';
 import backendRoute from './routes/backend/backend';
 import { getCorrectDomain, 
   getDbUrlEnv, tsenv, getDbName } from './utils';
@@ -17,19 +16,14 @@ import mongoose from 'mongoose';
 import { isDevB } from './utils';
 import { DAYS_5_IN_MILLISECONDS } from '../util_client/constants';
 
-const port = isDevB() ? 3001 : 443;
-const hostname = isDevB() ? 'localhost' : '0.0.0.0';
+const port = isDevB() ? 3001 : 3002;
+const hostname = 'localhost';
 const app = isDevB() ? next({ dev: true, customServer: true })
-    : next({ customServer: true });
+    : next({ dev: false, customServer: true });
 const handler = app.getRequestHandler();
-const serverOptions = isDevB() ? null : {
-  cert: fs.readFileSync(path.join(__dirname, '../../ssl_cert/cert.pem')),
-  key: fs.readFileSync(path.join(__dirname, '../../ssl_cert/key.pem'))
-};
 
 async function prepServer() {
   try {
-    const nconnect = nc();
     await app.prepare();
     const expressInst = express();
 
@@ -64,23 +58,30 @@ async function prepServer() {
     expressInst.use(passport.initialize());
     expressInst.use(passport.session());
     expressInst.use(cors({
-      origin: getCorrectDomain()
+      origin: [getCorrectDomain(), 'i.ibb.co', 'discord.com', 'cdn.discordapp.com'],
     }));
-    nconnect.use(helmet());
-    
+    // expressInst.use(helmet());
+
     expressInst.use('/api/backend', backendRoute);
     expressInst.all('*', function(req, res) {
       return handler(req, res);
     });
 
-    const server = isDevB() ? expressInst
-        : https.createServer(serverOptions!, expressInst);
-
-    server.listen(port, hostname, function() {
-      console.log(
-        `Server running on ${isDevB() ? `http://localhost:${port}` 
-            : 'https://emboard.evolvedmesh.com'}`);
-    });
+    if (isDevB()) {
+      expressInst.listen(port, hostname, function() {
+        console.log(`Started server on http://${hostname}:${port}`);
+      });
+    } else {
+      const serverOptions = {
+        cert: await fs.readFile(path.join(__dirname, '../../ssl_cert/cert.pem')),
+        key: await fs.readFile(path.join(__dirname, '../../ssl_cert/key.pem'))
+      };
+      https.createServer(serverOptions, expressInst).listen(port, hostname, function() {
+        console.log(
+          `Server running on ${isDevB() ? `http://localhost:${port}` 
+              : 'https://emboard.evolvedmesh.com'}`);
+      });
+    }
 
   } catch(e) {
     console.error(e);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 import { useSnackbar } from 'notistack';

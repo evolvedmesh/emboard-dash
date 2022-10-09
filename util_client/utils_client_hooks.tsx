@@ -1,5 +1,5 @@
 import uniqid from 'uniqid';
-import { OptionsObject, SnackbarKey, 
+import { OptionsObject, SnackbarAction, SnackbarKey, 
   SnackbarMessage } from 'notistack';
 import SnackbarCloseButton from '../components/SnackBarCloseButton';
 
@@ -37,7 +37,7 @@ export function sendErrorMsg(
       variant: 'error',
       persist: persist,
       key: persist ? uniqid() : undefined,
-      action: persist ? action : undefined
+      action: persist ? (action as SnackbarAction) : undefined
     }
   );
 }
@@ -62,7 +62,7 @@ export function sendSuccessSnackMsg(
       variant: info ? 'info' : 'success',
       persist: persist,
       key: persist ? uniqid() : undefined,
-      action: persist ? action : undefined
+      action: persist ? (action as SnackbarAction) : undefined
     }
   );
 }

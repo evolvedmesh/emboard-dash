@@ -1,5 +1,4 @@
 import { Divider } from '@mui/material';
-import React from 'react';
 
 interface _P {
   marginTop?: number

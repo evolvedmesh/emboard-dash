@@ -1,7 +1,7 @@
 import { Avatar, Box, Button, Card, CardActions, CardContent, 
   Drawer, FormControl, InputLabel, List, ListItem, MenuItem, 
   Select, TextField, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Layout from './Layout';
 import styles from '../../styles/dashboard/edit_server.dashboard.module.css';
 import { currentPageDashboard, sidebarOpen } from '../../util_client/state_bucket';

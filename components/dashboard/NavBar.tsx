@@ -3,7 +3,7 @@ import { AppBar, Avatar, IconButton, Menu, MenuItem, Toolbar,
 import MenuIcon from '@mui/icons-material/Menu';
 import { useAtom } from 'jotai';
 import { useSnackbar } from 'notistack';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { logoutReq } from '../../util_client/client_requests';
 import { currentPageDashboard, 
   sidebarOpen, 

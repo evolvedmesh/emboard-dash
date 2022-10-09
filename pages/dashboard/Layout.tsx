@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import NavBar from '../../components/dashboard/NavBar';
 
 export default function Layout(props: any) {

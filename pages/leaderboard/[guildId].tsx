@@ -1,5 +1,5 @@
 import { AppBar, Toolbar, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import dashStyles from '../../styles/dashboard/dashboard.module.css';
 import styles from '../../styles/leaderboard.module.css';
 import MUIDataTable, { MUIDataTableOptions } from "mui-datatables";
