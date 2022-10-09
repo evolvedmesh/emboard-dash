@@ -16,8 +16,8 @@ import mongoose from 'mongoose';
 import { isDevB } from './utils';
 import { DAYS_5_IN_MILLISECONDS } from '../util_client/constants';
 
-const port = isDevB() ? 3001 : 3002;
-const hostname = 'localhost';
+const port = isDevB() ? 3001 : 443;
+const hostname = isDevB() ? 'localhost' : '0.0.0.0';
 const app = isDevB() ? next({ dev: true, customServer: true })
     : next({ dev: false, customServer: true });
 const handler = app.getRequestHandler();
