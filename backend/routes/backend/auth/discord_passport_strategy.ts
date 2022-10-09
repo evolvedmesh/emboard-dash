@@ -2,7 +2,7 @@ import passport from 'passport';
 import { Strategy as DiscordStrategy } from 'passport-discord';
 import { getClientIdEnv, getClientSecretEnv, 
   reportErrorHandler } from '../../../utils';
-import { getBackendUrl } from '../../../../util_client/utils_client';
+import { getBackendUrl } from '../../../utils';
 import { AccessTokenBucket } from './buckets';
 import OAUser from './db_oauth_user';
 
