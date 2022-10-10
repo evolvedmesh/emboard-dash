@@ -1,4 +1,5 @@
-import fetch from 'cross-fetch';
+import fetch from 'node-fetch';
+import https from 'https';
 import uniqid from 'uniqid';
 import { NextFunction, Request, Response } from 'express';
 import { BACKEND, BACKEND_DEV, ERR_CODE_PREFIX } from '../util_client/constants';
@@ -98,7 +99,7 @@ export function forbiddenResponse(res: Response, payload?: object) {
  */
 export async function sendErrorLog(
   _title: string, _trace: string, _errorId: string) {
-  
+
 }
 
 export function isAuthed(req: Request, res: Response, next: NextFunction) {
@@ -120,9 +121,7 @@ export async function discordLogout(req: Request, res: Response) {
 }
 
 export async function reportErrorHandler(e: any, res: Response) {
-  if (isDevB()) {
-    console.log(e);
-  }
+  console.log(e);
   const eid = uniqid(ERR_CODE_PREFIX);
   if (e instanceof String) {
     await sendErrorLog('', (e as string), eid);
@@ -138,7 +137,8 @@ export async function rgetHttpNext<T = any>
   const res =
     await fetch(url, {
       method: 'GET',
-      headers: initHeader
+      headers: initHeader,
+      agent: agentOrUndefined(url)
     });
 
   let payload;
@@ -164,7 +164,8 @@ export async function rpostHttpNext<T = any>
     await fetch(url, {
       method: 'POST',
       headers: initHeader,
-      body: body ? JSON.stringify(body) : undefined
+      body: body ? JSON.stringify(body) : undefined,
+      agent: agentOrUndefined(url)
     });
 
   let payload;
@@ -190,7 +191,8 @@ export async function rpatchHttpNext<T = any>
     await fetch(url, {
       method: 'PATCH',
       headers: initHeader,
-      body: body ? JSON.stringify(body) : undefined
+      body: body ? JSON.stringify(body) : undefined,
+      agent: agentOrUndefined(url)
     });
 
   let payload;
@@ -303,4 +305,17 @@ export function authedGuildCheck(guildIds: string[], incomingGuildId: string): b
     if (guildId == incomingGuildId) return true;
   }
   return false;
+}
+
+/**
+ * Return https agent with emboard certificates or undefined
+ * if URL does not match
+ */
+function agentOrUndefined(requestUrl: string): https.Agent | undefined {
+  if (isDevB()) return undefined;
+  if (requestUrl.includes(isDevB() ? tsenv.EMBOARD_API_DEV : tsenv.EMBOARD_API)) {
+    return new https.Agent({
+      rejectUnauthorized: false
+    });
+  } else return undefined;
 }
