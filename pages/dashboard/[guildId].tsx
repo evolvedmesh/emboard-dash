@@ -73,7 +73,7 @@ export default function EditGuildDashboard() {
   }
 
   function handleRoproleDialogCreateOpen() {
-    if ((roproles.length + 1) > 15) {
+    if ((roproles.length + 1) > 25) {
       sendErrorMsg(0, {enqueueSnackbar, closeSnackbar}, true, false, 'Cannot add more than 15 reward roles');
       return;
     }
