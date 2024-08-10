@@ -17,6 +17,7 @@ const muidtOptions: MUIDataTableOptions = {
   fixedHeader: true,
   selectableRowsHeader: false,
   selectableRowsHideCheckboxes: true,
+  tableBodyHeight: '70vh'
 };
 
 const muidtColumns = [
